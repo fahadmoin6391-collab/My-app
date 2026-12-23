@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">BillStock</string>
+    <string name="upi_listener_service_label">BillStock UPI Payment Listener</string>
+    <string name="nav_billing">Billing</string>
+    <string name="nav_inventory">Inventory</string>
+    <string name="nav_customers">Customers</string>
+    <string name="nav_invoices">Invoices</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="auth_headline">Smart billing &amp; stock for modern shops</string>
+    <string name="auth_subtitle">Manage inventory, create itemized GST invoices, track customer dues, and share print-ready PDFs from anywhere.</string>
+    <string name="share_invoice_title">Share Invoice PDF</string>
+    <string name="pdf_ready_message">Invoice PDF generated and ready to share</string>
+</resources>

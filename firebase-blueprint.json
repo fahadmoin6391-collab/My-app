@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A retail inventory item tracked with cost, selling price, tax rate, and live stock quantity.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Product display name (1-120 chars)." },
+        "sku": { "type": "string", "description": "Stock keeping unit code." },
+        "category": { "type": "string", "description": "Product category label." },
+        "unit": { "type": "string", "description": "Unit of measure (pcs, kg, box, L)." },
+        "costPrice": { "type": "number", "description": "Purchase cost per unit." },
+        "sellPrice": { "type": "number", "description": "Selling price per unit before tax." },
+        "stockQty": { "type": "integer", "description": "Available quantity in stock." },
+        "lowStockThreshold": { "type": "integer", "description": "Alert threshold for low stock." },
+        "taxRate": { "type": "number", "description": "Tax/GST percentage (0-100)." },
+        "barcode": { "type": "string", "description": "Optional barcode string." },
+        "notes": { "type": "string", "description": "Optional product notes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "sku", "category", "unit", "costPrice", "sellPrice", "stockQty", "lowStockThreshold", "taxRate", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "A store customer record with contact details, total spend, and credit balance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Customer full name." },
+        "phone": { "type": "string", "description": "Phone number." },
+        "email": { "type": "string", "description": "Email address." },
+        "address": { "type": "string", "description": "Billing address." },
+        "taxId": { "type": "string", "description": "Optional customer tax/GST number." },
+        "totalSpent": { "type": "number", "description": "Lifetime billed amount." },
+        "dueBalance": { "type": "number", "description": "Outstanding credit balance." },
+        "invoiceCount": { "type": "integer", "description": "Total number of invoices billed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "phone", "email", "address", "taxId", "totalSpent", "dueBalance", "invoiceCount", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "A finalized sales invoice with line items, tax/discount breakdown, and payment status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "invoiceNumber": { "type": "string", "description": "Formatted sequential invoice identifier." },
+        "customerId": { "type": "string", "description": "Linked customer document ID, or empty for walk-in." },
+        "customerName": { "type": "string", "description": "Snapshot of customer name at billing time." },
+        "customerPhone": { "type": "string", "description": "Snapshot of customer phone." },
+        "customerEmail": { "type": "string", "description": "Snapshot of customer email." },
+        "customerAddress": { "type": "string", "description": "Snapshot of customer billing address." },
+        "customerTaxId": { "type": "string", "description": "Snapshot of customer tax ID." },
+        "items": { "type": "array", "description": "Bounded list of itemized invoice line maps (1-100 items)." },
+        "subtotal": { "type": "number", "description": "Sum of line item base amounts." },
+        "discountType": { "type": "string", "enum": ["FLAT", "PERCENT"], "description": "Flat amount or percentage discount." },
+        "discountValue": { "type": "number", "description": "Discount value entered by cashier." },
+        "discountAmount": { "type": "number", "description": "Computed currency discount deducted." },
+        "taxAmount": { "type": "number", "description": "Total computed tax across items." },
+        "grandTotal": { "type": "number", "description": "Final invoice payable amount." },
+        "amountPaid": { "type": "number", "description": "Amount paid toward invoice." },
+        "balanceDue": { "type": "number", "description": "Remaining unpaid balance." },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "UPI", "CREDIT"], "description": "Selected payment mode." },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "DUE"], "description": "Payment status." },
+        "notes": { "type": "string", "description": "Optional invoice terms or remarks." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "invoiceNumber", "customerId", "customerName", "customerPhone", "customerEmail", "customerAddress", "customerTaxId", "items", "subtotal", "discountType", "discountValue", "discountAmount", "taxAmount", "grandTotal", "amountPaid", "balanceDue", "paymentMethod", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Company details and invoice numbering preferences printed on generated PDF invoices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "companyName": { "type": "string", "description": "Legal or store display name." },
+        "ownerName": { "type": "string", "description": "Contact person or proprietor name." },
+        "phone": { "type": "string", "description": "Business phone number." },
+        "email": { "type": "string", "description": "Business email address." },
+        "address": { "type": "string", "description": "Store street address." },
+        "taxId": { "type": "string", "description": "Business GST/TIN/Tax registration ID." },
+        "currencySymbol": { "type": "string", "description": "Currency symbol prefix (e.g. $, ₹, €)." },
+        "invoicePrefix": { "type": "string", "description": "Prefix for generated invoice numbers." },
+        "defaultTaxRate": { "type": "number", "description": "Default tax percentage for new products." },
+        "footerNote": { "type": "string", "description": "Terms or thank-you message printed on invoices." },
+        "nextInvoiceSeq": { "type": "integer", "description": "Next sequential invoice number counter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "companyName", "ownerName", "phone", "email", "address", "taxId", "currencySymbol", "invoicePrefix", "defaultTaxRate", "footerNote", "nextInvoiceSeq", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Store inventory products owned by the signed-in merchant."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer directory and credit ledger owned by the signed-in merchant."
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Finalized invoices generated from POS checkout."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Merchant company profile and PDF invoice preferences (document ID: profile)."
+    }
+  }
+}

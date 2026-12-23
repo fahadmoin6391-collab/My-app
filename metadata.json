@@ -1,0 +1,6 @@
+{
+  "name": "BillStock",
+  "description": "Inventory management, POS billing, customer ledger, and PDF invoice app for retail stores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
